@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:erdifive/core/theme/app_theme.dart';
 import 'package:erdifive/core/widgets/curved_arc_navbar.dart';
 import 'package:erdifive/core/widgets/expanding_pill_navbar.dart';
+import 'package:erdifive/core/widgets/home_liquid_glass_navbar.dart';
 import 'package:erdifive/core/widgets/nav_items.dart';
 import 'package:erdifive/core/widgets/navbar_switcher_sheet.dart';
 import 'package:erdifive/features/auth/data/auth_models.dart';
@@ -89,14 +90,23 @@ void main() {
         ],
         child: MaterialApp(
           theme: AppTheme.dark,
-          home: const Scaffold(body: HomeScreen()),
+          home: Scaffold(
+            body: const HomeScreen(),
+            bottomNavigationBar: HomeLiquidGlassNavbar(
+              items: buildNavDestinations(isOwner: true),
+              currentIndex: 0,
+              onTap: (_) {},
+            ),
+          ),
         ),
       ),
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Ringkasan'), findsOneWidget);
+    expect(find.text('Koneksi Stabil'), findsOneWidget);
+    expect(find.text('Add Sender'), findsOneWidget);
     expect(find.text('1 Aktif'), findsOneWidget);
+    expect(find.text('Sender Terhubung'), findsOneWidget);
     expect(find.text('7 Pesan'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

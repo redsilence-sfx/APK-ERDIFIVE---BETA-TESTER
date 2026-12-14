@@ -7,6 +7,7 @@ import '../theme/app_colors.dart';
 import 'announcement_popup.dart';
 import 'curved_arc_navbar.dart';
 import 'expanding_pill_navbar.dart';
+import 'home_liquid_glass_navbar.dart';
 import 'nav_items.dart';
 
 class AppShellScaffold extends ConsumerStatefulWidget {
@@ -82,6 +83,8 @@ class _AppShellScaffoldState extends ConsumerState<AppShellScaffold> {
       }
     }
 
+    final isHome = widget.currentLocation == '/home';
+
     return Scaffold(
       backgroundColor: AppColors.bgCanvas,
       body: Stack(
@@ -97,11 +100,17 @@ class _AppShellScaffoldState extends ConsumerState<AppShellScaffold> {
               left: 0,
               right: 0,
               bottom: 0,
-              child: ExpandingPillNavbar(
-                items: items,
-                currentIndex: currentIndex,
-                onTap: onNavigate,
-              ),
+              child: isHome
+                  ? HomeLiquidGlassNavbar(
+                      items: items,
+                      currentIndex: currentIndex,
+                      onTap: onNavigate,
+                    )
+                  : ExpandingPillNavbar(
+                      items: items,
+                      currentIndex: currentIndex,
+                      onTap: onNavigate,
+                    ),
             )
           else if (!_arcOpen)
             Positioned(

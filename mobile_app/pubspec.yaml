@@ -31,3 +31,4 @@ flutter:
   assets:
     - assets/images/welcome_bg.png
     - assets/images/carousel_card_1.png
+    - assets/images/bg_home.jpeg
