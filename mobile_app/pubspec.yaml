@@ -15,6 +15,7 @@ dependencies:
   flutter_secure_storage: ^9.2.4
   supabase_flutter: ^2.8.4
   solar_icons: ^0.2.0
+  flutter_svg: ^2.0.17
   google_fonts: ^6.2.1
   fl_chart: ^0.70.2
   qr_flutter: ^4.1.0
@@ -32,8 +33,4 @@ flutter:
     - assets/images/welcome_bg.png
     - assets/images/carousel_card_1.png
     - assets/images/bg_home.jpeg
-    - assets/icons/nav_home.png
-    - assets/icons/nav_ring.png
-    - assets/icons/nav_layers.png
-    - assets/icons/nav_command.png
-    - assets/icons/nav_account.png
+    - assets/icons/figma/

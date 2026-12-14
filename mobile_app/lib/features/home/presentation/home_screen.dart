@@ -1,6 +1,6 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/network/dio_client.dart';
 import '../../../core/providers/core_providers.dart';
@@ -11,7 +11,6 @@ import '../../../core/widgets/navbar_switcher_sheet.dart';
 import '../../auth/presentation/auth_provider.dart';
 import '../../sender/presentation/add_sender_pairing_sheet.dart';
 import '../data/home_provider.dart';
-import 'figma_home_icons.dart';
 import 'frosted_glass_box.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
@@ -48,7 +47,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     return Stack(
       fit: StackFit.expand,
       children: [
-        // Exact full-bleed background from ui_home_baru/background/bg_home.jpeg
+        // Exact Figma background (ui_home_baru/background/bg_home.jpeg)
         Image.asset(
           'assets/images/bg_home.jpeg',
           fit: BoxFit.cover,
@@ -57,217 +56,214 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         SafeArea(
           bottom: false,
           child: RefreshIndicator(
-            color: AppColors.onPrimary,
+            color: Colors.black,
             backgroundColor: const Color(0xEEFFFFFF),
             onRefresh: () async {
               ref.invalidate(homeDashboardProvider);
               await ref.read(homeDashboardProvider.future);
             },
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 10, 20, 116),
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 118),
               children: [
-                // 1. Top Header Bar (1:1 Figma: Sliders | Frosted 2-icon Pill | Frosted Gear Circle)
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Semantics(
-                      button: true,
-                      label: 'Ganti gaya navigasi',
-                      child: InkWell(
-                        onTap: () => showNavbarSwitcherSheet(context),
-                        borderRadius: BorderRadius.circular(999),
-                        child: const SizedBox(
-                          width: 44,
-                          height: 44,
-                          child: Center(
-                            child: FigmaHomeIcon(
-                              FigmaHomeIconType.sliders,
-                              size: 22,
-                              color: AppColors.textWhite,
+                // 1. Header - Top Bar (node 770:1132)
+                SizedBox(
+                  height: 44,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      // Left: Ganti gaya navigasi (node 770:1136)
+                      Semantics(
+                        button: true,
+                        label: 'Ganti gaya navigasi',
+                        child: InkWell(
+                          onTap: () => showNavbarSwitcherSheet(context),
+                          borderRadius: BorderRadius.circular(999),
+                          child: SizedBox(
+                            width: 36,
+                            height: 36,
+                            child: Center(
+                              child: SvgPicture.asset(
+                                'assets/icons/figma/top_sliders.svg',
+                                width: 17.92,
+                                height: 14.58,
+                              ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                    // Center Liquid Glass 2-icon pill
-                    FrostedGlassBox(
-                      height: 44,
-                      borderRadius: 999,
-                      blurSigma: 20,
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
-                      gradient: const LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Color(0x3CD9D9D9),
-                          Color(0x14FFFFFF),
-                        ],
-                      ),
-                      borderColor: const Color(0x88FFFFFF),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          InkWell(
-                            onTap: () {
-                              if (activeAnn != null && activeAnn.isActive) {
-                                showDialog<void>(
-                                  context: context,
-                                  builder: (ctx) => AnnouncementPopup(
-                                    announcement: activeAnn,
-                                    onDismiss: () => Navigator.of(ctx).pop(),
-                                  ),
-                                );
-                              } else {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text(
-                                      'Belum ada pengumuman aktif saat ini.',
-                                    ),
-                                  ),
-                                );
-                              }
-                            },
-                            borderRadius: BorderRadius.circular(999),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 8,
-                              ),
-                              child: Stack(
-                                clipBehavior: Clip.none,
-                                children: [
-                                  const FigmaHomeIcon(
-                                    FigmaHomeIconType.chatPointer,
-                                    size: 21,
-                                    color: AppColors.textWhite,
-                                  ),
-                                  if (activeAnn != null && activeAnn.isActive)
-                                    Positioned(
-                                      right: -2,
-                                      top: -2,
-                                      child: Container(
-                                        width: 7,
-                                        height: 7,
-                                        decoration: const BoxDecoration(
-                                          color: AppColors.statusSuccess,
-                                          shape: BoxShape.circle,
-                                        ),
+                      // Center: icon_atas (91x40 Liquid Glass pill, node 785:2836)
+                      FrostedGlassBox(
+                        width: 91,
+                        height: 40,
+                        borderRadius: 999,
+                        child: Stack(
+                          children: [
+                            Positioned(
+                              left: 14,
+                              top: 9,
+                              child: Semantics(
+                                button: true,
+                                label: 'Riwayat Pengiriman',
+                                child: InkWell(
+                                  onTap: () => context.go('/history'),
+                                  borderRadius: BorderRadius.circular(8),
+                                  child: SizedBox(
+                                    width: 22,
+                                    height: 22,
+                                    child: Center(
+                                      child: SvgPicture.asset(
+                                        'assets/icons/figma/top_app_window_cursor.svg',
+                                        width: 20.17,
+                                        height: 18.52,
                                       ),
                                     ),
-                                ],
+                                  ),
+                                ),
                               ),
                             ),
-                          ),
-                          const SizedBox(width: 4),
-                          InkWell(
-                            onTap: () => context.go('/history'),
-                            borderRadius: BorderRadius.circular(999),
-                            child: const Padding(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 8,
-                              ),
-                              child: FigmaHomeIcon(
-                                FigmaHomeIconType.notifCard,
-                                size: 20,
-                                color: AppColors.textWhite,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    // Right Liquid Glass circular Settings gear
-                    Semantics(
-                      button: true,
-                      label: 'Pengaturan Akun',
-                      child: InkWell(
-                        onTap: () => context.go('/account'),
-                        borderRadius: BorderRadius.circular(999),
-                        child: const FrostedGlassBox(
-                          width: 44,
-                          height: 44,
-                          borderRadius: 999,
-                          blurSigma: 20,
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [
-                              Color(0x38D9D9D9),
-                              Color(0x10FFFFFF),
-                            ],
-                          ),
-                          borderColor: Color(0x88FFFFFF),
-                          child: Center(
-                            child: FigmaHomeIcon(
-                              FigmaHomeIconType.gear,
-                              size: 21,
-                              color: AppColors.textWhite,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-
-                const SizedBox(height: 30),
-
-                // 2. Hero Greeting Block ("Halo, @username" / "Koneksi Stabil")
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 2),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text.rich(
-                        TextSpan(
-                          children: [
-                            TextSpan(
-                              text: 'Halo, ',
-                              style: AppTypography.headlineLg.copyWith(
-                                fontSize: 32,
-                                height: 1.12,
-                                fontWeight: FontWeight.w300,
-                                color: Colors.black,
-                              ),
-                            ),
-                            TextSpan(
-                              text: '@$username',
-                              style: AppTypography.headlineLg.copyWith(
-                                fontSize: 32,
-                                height: 1.12,
-                                fontWeight: FontWeight.w700,
-                                color: Colors.black,
+                            Positioned(
+                              left: 55,
+                              top: 8.5,
+                              child: Semantics(
+                                button: true,
+                                label: 'Notifikasi Pengumuman',
+                                child: InkWell(
+                                  onTap: () {
+                                    if (activeAnn != null &&
+                                        activeAnn.isActive) {
+                                      showDialog<void>(
+                                        context: context,
+                                        builder: (ctx) => AnnouncementPopup(
+                                          announcement: activeAnn,
+                                          onDismiss: () =>
+                                              Navigator.of(ctx).pop(),
+                                        ),
+                                      );
+                                    } else {
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
+                                        const SnackBar(
+                                          content: Text(
+                                            'Belum ada pengumuman aktif saat ini.',
+                                          ),
+                                        ),
+                                      );
+                                    }
+                                  },
+                                  borderRadius: BorderRadius.circular(8),
+                                  child: Stack(
+                                    clipBehavior: Clip.none,
+                                    children: [
+                                      SvgPicture.asset(
+                                        'assets/icons/figma/top_notif_lines.svg',
+                                        width: 22.41,
+                                        height: 22.41,
+                                      ),
+                                      if (activeAnn != null &&
+                                          activeAnn.isActive)
+                                        Positioned(
+                                          right: -1,
+                                          top: -1,
+                                          child: Container(
+                                            width: 6,
+                                            height: 6,
+                                            decoration: const BoxDecoration(
+                                              color: AppColors.statusSuccess,
+                                              shape: BoxShape.circle,
+                                            ),
+                                          ),
+                                        ),
+                                    ],
+                                  ),
+                                ),
                               ),
                             ),
                           ],
                         ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
                       ),
-                      const SizedBox(height: 2),
-                      Text(
-                        statusHeadline,
-                        style: AppTypography.headlineLg.copyWith(
-                          fontSize: 32,
-                          height: 1.12,
-                          fontWeight: FontWeight.w300,
-                          color: Colors.black,
+                      // Right: Settings circle (40x40 Liquid Glass, node 785:2804)
+                      Semantics(
+                        button: true,
+                        label: 'Pengaturan Akun',
+                        child: InkWell(
+                          onTap: () => context.go('/account'),
+                          borderRadius: BorderRadius.circular(999),
+                          child: FrostedGlassBox(
+                            width: 40,
+                            height: 40,
+                            borderRadius: 999,
+                            child: Center(
+                              child: SvgPicture.asset(
+                                'assets/icons/figma/top_setting.svg',
+                                width: 20.17,
+                                height: 19.46,
+                              ),
+                            ),
+                          ),
                         ),
                       ),
                     ],
                   ),
                 ),
 
-                const SizedBox(height: 28),
+                const SizedBox(height: 34),
 
-                // 3. 5 Circular Neutral Smoked-Glass Quick-Action Buttons (1:1 Figma)
+                // 2. Section - Status Akun (node 785:2520)
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(
+                            text: 'Halo, ',
+                            style: AppTypography.headlineLg.copyWith(
+                              fontSize: 32,
+                              height: 31 / 32,
+                              letterSpacing: -0.4,
+                              fontWeight: FontWeight.w300,
+                              color: Colors.black,
+                            ),
+                          ),
+                          TextSpan(
+                            text: '@$username',
+                            style: AppTypography.headlineLg.copyWith(
+                              fontSize: 32,
+                              height: 31 / 32,
+                              letterSpacing: -0.4,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.black,
+                            ),
+                          ),
+                        ],
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      statusHeadline,
+                      style: AppTypography.headlineLg.copyWith(
+                        fontSize: 32,
+                        height: 31 / 32,
+                        letterSpacing: -0.4,
+                        fontWeight: FontWeight.w300,
+                        color: Colors.black,
+                      ),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 34),
+
+                // 3. Section - Daftar Sender Cepat (node 785:2752: 5 circles #26282e80, 48x48)
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _QuickCircleAction(
-                      icon: FigmaHomeIconType.plus,
+                      svgAsset: 'assets/icons/figma/circle_add_sender.svg',
+                      iconWidth: 14.63,
+                      iconHeight: 14.63,
                       label: 'Add Sender',
                       onTap: () => showAddSenderPairingSheet(
                         context,
@@ -275,22 +271,30 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       ),
                     ),
                     _QuickCircleAction(
-                      icon: FigmaHomeIconType.globeStand,
+                      svgAsset: 'assets/icons/figma/circle_global1.svg',
+                      iconWidth: 17.88,
+                      iconHeight: 19.71,
                       label: 'Global 1',
                       onTap: () => context.go('/composer'),
                     ),
                     _QuickCircleAction(
-                      icon: FigmaHomeIconType.serverBox,
+                      svgAsset: 'assets/icons/figma/circle_global2.svg',
+                      iconWidth: 18.81,
+                      iconHeight: 17.06,
                       label: 'Global 2',
                       onTap: () => context.go('/senders'),
                     ),
                     _QuickCircleAction(
-                      icon: FigmaHomeIconType.userOutline,
+                      svgAsset: 'assets/icons/figma/circle_pribadi.svg',
+                      iconWidth: 15.31,
+                      iconHeight: 18.81,
                       label: 'Pribadi',
                       onTap: () => context.go('/senders'),
                     ),
                     _QuickCircleAction(
-                      icon: FigmaHomeIconType.crown,
+                      svgAsset: 'assets/icons/figma/circle_owner.svg',
+                      iconWidth: 21,
+                      iconHeight: 21,
                       label: 'Owner',
                       onTap: () {
                         if (isOwner) {
@@ -307,13 +311,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ],
                 ),
 
-                const SizedBox(height: 24),
+                const SizedBox(height: 22),
 
-                // 4. Main Content (Carousel Card + 2 Liquid Glass Bento Cards)
+                // 4. Carousel + 2 Liquid Glass Bento Cards
                 homeAsync.when(
                   loading: () => const FrostedGlassBox(
-                    height: 154,
-                    borderRadius: 24,
+                    height: 139,
+                    borderRadius: 20,
                     child: Center(
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
@@ -332,7 +336,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                   ),
                   error: (err, _) => FrostedGlassBox(
-                    borderRadius: 24,
+                    borderRadius: 20,
                     padding: const EdgeInsets.all(20),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -347,7 +351,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         Text(
                           extractApiError(err),
                           style: AppTypography.bodySm.copyWith(
-                            color: Colors.black.withValues(alpha: 0.78),
+                            color: const Color(0xFF24292D),
                           ),
                         ),
                         const SizedBox(height: 14),
@@ -368,9 +372,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ),
                   data: (data) => Column(
                     children: [
-                      // Clean Carousel Card with carousel_card_1.png (NO corner badge box!)
-                      SizedBox(
-                        height: 154,
+                      // Carousel Card (height 139, radius 20, exact carousel_card_1.png, NO corner badge)
+                      Container(
+                        height: 139,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(20),
+                          boxShadow: const [
+                            BoxShadow(
+                              color: Color(0x40000000),
+                              blurRadius: 56,
+                              offset: Offset(0, 24),
+                            ),
+                          ],
+                        ),
                         child: PageView.builder(
                           controller: _carouselCtrl,
                           itemCount: 3,
@@ -378,14 +392,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           itemBuilder: (context, index) {
                             return Container(
                               decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(24),
+                                borderRadius: BorderRadius.circular(20),
                                 border: Border.all(
-                                  color: const Color(0x88FFFFFF),
-                                  width: 1.05,
+                                  color: Colors.white,
+                                  width: 1,
                                 ),
                               ),
                               child: ClipRRect(
-                                borderRadius: BorderRadius.circular(23),
+                                borderRadius: BorderRadius.circular(19),
                                 child: Image.asset(
                                   'assets/images/carousel_card_1.png',
                                   fit: BoxFit.cover,
@@ -401,7 +415,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         ),
                       ),
                       const SizedBox(height: 12),
-                      // Minimal centered carousel pagination pill (1:1 Figma)
+                      // Exact Slide pagination (node 785:3017: 16x6 #F5F6F8 + 6x6 #8E929B66)
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: List.generate(3, (i) {
@@ -409,44 +423,40 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           return AnimatedContainer(
                             duration: const Duration(milliseconds: 180),
                             margin: const EdgeInsets.symmetric(horizontal: 3),
-                            width: active ? 18 : 6,
-                            height: 5,
+                            width: active ? 16 : 6,
+                            height: 6,
                             decoration: BoxDecoration(
                               color: active
-                                  ? const Color(0xD9FFFFFF)
-                                  : const Color(0x55FFFFFF),
+                                  ? const Color(0xFFF5F6F8)
+                                  : const Color(0x668E929B),
                               borderRadius: BorderRadius.circular(999),
                             ),
                           );
                         }),
                       ),
 
-                      const SizedBox(height: 20),
+                      const SizedBox(height: 22),
 
-                      // 5. 2-Column Crystal-Clear Liquid Glass Bento Cards (1:1 Figma)
+                      // 5. 2-Column Liquid Glass Bento Cards (node 782:2267: height 139, radius 20, gap 12)
                       Row(
                         children: [
                           Expanded(
                             child: _GlassStatCard(
-                              iconWidget: Image.asset(
-                                'assets/icons/nav_ring.png',
-                                width: 22,
-                                height: 22,
-                                color: AppColors.textWhite,
-                              ),
+                              svgAsset: 'assets/icons/figma/card_kirim_ring.svg',
+                              iconWidth: 25,
+                              iconHeight: 25,
                               value: '${data.sendersActive} Aktif',
                               label: 'Sender Terhubung',
                               onTap: () => context.go('/senders'),
                             ),
                           ),
-                          const SizedBox(width: 14),
+                          const SizedBox(width: 12),
                           Expanded(
                             child: _GlassStatCard(
-                              iconWidget: const FigmaHomeIcon(
-                                FigmaHomeIconType.calendarCode,
-                                size: 21,
-                                color: AppColors.textWhite,
-                              ),
+                              svgAsset:
+                                  'assets/icons/figma/card_calendar_code.svg',
+                              iconWidth: 17.12,
+                              iconHeight: 17.39,
                               value: data.user.remainingLabel,
                               label: 'Sisa Masa Aktif',
                               onTap: () => context.go('/account'),
@@ -467,12 +477,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 }
 
 class _QuickCircleAction extends StatelessWidget {
-  final FigmaHomeIconType icon;
+  final String svgAsset;
+  final double iconWidth;
+  final double iconHeight;
   final String label;
   final VoidCallback onTap;
 
   const _QuickCircleAction({
-    required this.icon,
+    required this.svgAsset,
+    required this.iconWidth,
+    required this.iconHeight,
     required this.label,
     required this.onTap,
   });
@@ -487,35 +501,39 @@ class _QuickCircleAction extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 2),
           child: Column(
             children: [
-              ClipOval(
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-                  child: Container(
-                    width: 54,
-                    height: 54,
-                    decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Color(0x61000000),
+              Container(
+                width: 48,
+                height: 48,
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Color(0x8026282E),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Color(0x40000000),
+                      blurRadius: 4,
+                      offset: Offset(0, 4),
                     ),
-                    child: Center(
-                      child: FigmaHomeIcon(
-                        icon,
-                        size: 24,
-                        color: AppColors.textWhite,
-                      ),
-                    ),
+                  ],
+                ),
+                child: Center(
+                  child: SvgPicture.asset(
+                    svgAsset,
+                    width: iconWidth,
+                    height: iconHeight,
                   ),
                 ),
               ),
-              const SizedBox(height: 7),
+              const SizedBox(height: 6),
               Text(
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
                 style: AppTypography.bodyXs.copyWith(
-                  color: Colors.black,
+                  fontSize: 11,
+                  height: 14 / 11,
                   fontWeight: FontWeight.w500,
+                  color: Colors.black,
                 ),
               ),
             ],
@@ -527,13 +545,17 @@ class _QuickCircleAction extends StatelessWidget {
 }
 
 class _GlassStatCard extends StatelessWidget {
-  final Widget iconWidget;
+  final String svgAsset;
+  final double iconWidth;
+  final double iconHeight;
   final String value;
   final String label;
   final VoidCallback onTap;
 
   const _GlassStatCard({
-    required this.iconWidget,
+    required this.svgAsset,
+    required this.iconWidth,
+    required this.iconHeight,
     required this.value,
     required this.label,
     required this.onTap,
@@ -543,23 +565,29 @@ class _GlassStatCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(24),
+      borderRadius: BorderRadius.circular(20),
       child: FrostedGlassBox(
-        height: 162,
-        borderRadius: 24,
-        padding: const EdgeInsets.all(16),
+        height: 139,
+        borderRadius: 20,
+        padding: const EdgeInsets.all(15),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Container(
-              width: 42,
-              height: 42,
+              width: 36,
+              height: 36,
               decoration: const BoxDecoration(
                 shape: BoxShape.circle,
-                color: Color(0x66000000),
+                color: Color(0x8026282E),
               ),
-              child: Center(child: iconWidget),
+              child: Center(
+                child: SvgPicture.asset(
+                  svgAsset,
+                  width: iconWidth,
+                  height: iconHeight,
+                ),
+              ),
             ),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -569,20 +597,24 @@ class _GlassStatCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.titleLg.copyWith(
-                    fontSize: 21,
-                    fontWeight: FontWeight.w700,
+                    fontSize: 20,
+                    height: 26 / 20,
+                    letterSpacing: -0.3,
+                    fontWeight: FontWeight.w600,
                     color: Colors.black,
                     fontFeatures: AppTypography.tabularNums,
                   ),
                 ),
-                const SizedBox(height: 3),
+                const SizedBox(height: 2),
                 Text(
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.bodySm.copyWith(
-                    color: Colors.black.withValues(alpha: 0.72),
+                    fontSize: 12,
+                    height: 18 / 12,
                     fontWeight: FontWeight.w400,
+                    color: const Color(0xFF24292D),
                   ),
                 ),
               ],
