@@ -1,10 +1,8 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:solar_icons/solar_icons.dart';
-import '../theme/app_colors.dart';
 import 'nav_items.dart';
 
-/// Frosted iOS Liquid Glass floating bottom dock matching the user's Figma Home design.
+/// Frosted iOS Liquid Glass floating bottom dock using the user's exact Figma PNG icons.
 class HomeLiquidGlassNavbar extends StatelessWidget {
   final List<NavDestination> items;
   final int currentIndex;
@@ -16,23 +14,6 @@ class HomeLiquidGlassNavbar extends StatelessWidget {
     required this.currentIndex,
     required this.onTap,
   });
-
-  IconData _iconForSlot(int index, bool active) {
-    switch (index) {
-      case 0:
-        return active ? SolarIconsBold.home2 : SolarIconsOutline.home2;
-      case 1:
-        return active ? SolarIconsBold.donut : SolarIconsOutline.donut;
-      case 2:
-        return active
-            ? SolarIconsBold.layersMinimalistic
-            : SolarIconsOutline.layersMinimalistic;
-      case 3:
-        return active ? SolarIconsBold.command : SolarIconsOutline.command;
-      default:
-        return active ? SolarIconsBold.userCircle : SolarIconsOutline.userCircle;
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -106,10 +87,11 @@ class HomeLiquidGlassNavbar extends StatelessWidget {
                                     : Colors.transparent,
                                 borderRadius: BorderRadius.circular(40),
                               ),
-                              child: Icon(
-                                _iconForSlot(index, isActive),
-                                size: isActive ? 24 : 23,
-                                color: AppColors.onPrimary,
+                              child: Image.asset(
+                                item.figmaAsset,
+                                width: isActive ? 26 : 24,
+                                height: isActive ? 26 : 24,
+                                fit: BoxFit.contain,
                               ),
                             ),
                           ),

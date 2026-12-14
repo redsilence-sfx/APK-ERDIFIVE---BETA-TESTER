@@ -32,3 +32,8 @@ flutter:
     - assets/images/welcome_bg.png
     - assets/images/carousel_card_1.png
     - assets/images/bg_home.jpeg
+    - assets/icons/nav_home.png
+    - assets/icons/nav_ring.png
+    - assets/icons/nav_layers.png
+    - assets/icons/nav_command.png
+    - assets/icons/nav_account.png

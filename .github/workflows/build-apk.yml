@@ -50,7 +50,7 @@ jobs:
             echo "ERROR: API_BASE_URL belum diisi (isi di GitHub Secrets atau input workflow)."
             exit 1
           fi
-          flutter build apk --release \
+          flutter build apk --release --no-tree-shake-icons \
             --dart-define=API_BASE_URL="${API_URL}" \
             --dart-define=SUPABASE_URL="${SUPABASE_URL}" \
             --dart-define=SUPABASE_ANON_KEY="${SUPABASE_ANON_KEY}"

@@ -529,7 +529,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         children: [
                           Expanded(
                             child: _GlassStatCard(
-                              icon: SolarIconsOutline.donut,
+                              iconWidget: Image.asset(
+                                'assets/icons/nav_ring.png',
+                                width: 20,
+                                height: 20,
+                                color: AppColors.textWhite,
+                              ),
                               value: '${data.sendersActive} Aktif',
                               label: 'Sender Terhubung',
                               onTap: () => context.go('/senders'),
@@ -538,7 +543,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           const SizedBox(width: 14),
                           Expanded(
                             child: _GlassStatCard(
-                              icon: SolarIconsOutline.calendarDate,
+                              iconWidget: const Icon(
+                                SolarIconsOutline.calendarDate,
+                                size: 20,
+                                color: AppColors.textWhite,
+                              ),
                               value: data.user.remainingLabel,
                               label: 'Sisa Masa Aktif',
                               onTap: () => context.go('/account'),
@@ -617,13 +626,13 @@ class _QuickCircleAction extends StatelessWidget {
 }
 
 class _GlassStatCard extends StatelessWidget {
-  final IconData icon;
+  final Widget iconWidget;
   final String value;
   final String label;
   final VoidCallback onTap;
 
   const _GlassStatCard({
-    required this.icon,
+    required this.iconWidget,
     required this.value,
     required this.label,
     required this.onTap,
@@ -650,7 +659,7 @@ class _GlassStatCard extends StatelessWidget {
                 color: const Color(0x8A1D313B),
                 border: Border.all(color: const Color(0x35FFFFFF)),
               ),
-              child: Icon(icon, size: 20, color: AppColors.textWhite),
+              child: Center(child: iconWidget),
             ),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
