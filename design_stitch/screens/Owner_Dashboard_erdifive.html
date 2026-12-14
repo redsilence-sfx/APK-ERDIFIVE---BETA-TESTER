@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Dashboard — erdifive</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#0D0E10',
+        'obsidian': '#0B0B0D',
+        'on-canvas': '#F5F6F8',
+        'surface': '#16171A',
+        'card-obsidian': '#151619',
+        'surface-pill': '#1C1D21',
+        'surface-elevated': '#202125',
+        'pill-charcoal': '#24262B',
+        'surface-badge': '#26282E',
+        'segment-slate': '#3A3D45',
+        'bar-muted': '#24262B',
+        'bar-active': '#E6E8EC',
+        'nav-capsule': '#060608',
+        'status-active': '#5FA882',
+        'status-rose': '#C86D6D',
+        'on-surface': '#F5F6F8',
+        'on-surface-muted': '#8E929B',
+        'primary': '#F5F6F8',
+        'on-primary': '#0D0E10',
+        'border-subtle': '#222429',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-xs': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+  <style>
+    .hero-metallic-sheen {
+      background:
+        radial-gradient(circle at 86% 14%, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 34%, rgba(21, 22, 25, 0) 68%),
+        linear-gradient(145deg, #1B1C20 0%, #151619 55%, #111215 100%);
+    }
+    .frosted-glass-sphere {
+      background: radial-gradient(circle at 32% 28%, rgba(245, 246, 248, 0.16) 0%, rgba(142, 146, 155, 0.06) 42%, rgba(11, 11, 13, 0.85) 85%);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.22),
+        inset 0 -8px 18px rgba(0, 0, 0, 0.65);
+    }
+    .obsidian-orb-accent {
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.28) 0%, rgba(36, 38, 43, 0.9) 40%, #060608 100%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.24);
+    }
+    iconify-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-obsidian relative flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- 1. Top Bar -->
+    <header class="px-5 pt-5 pb-3 flex items-center gap-3">
+      <!-- Circular minimalist monochrome Owner avatar -->
+      <div class="w-9 h-9 rounded-full bg-card-obsidian border border-on-surface/[0.08] flex items-center justify-center text-on-surface shrink-0" aria-label="Owner avatar">
+        <iconify-icon icon="solar:user-bold" width="17" height="17"></iconify-icon>
+      </div>
+
+      <!-- Pill search input -->
+      <label class="flex-1 h-9 rounded-full bg-surface border border-on-surface/[0.06] px-3 flex items-center gap-2 focus-within:border-on-surface/20 transition-colors">
+        <span class="sr-only">Cari username pembeli</span>
+        <iconify-icon icon="solar:magnifer-linear" width="16" height="16" class="text-on-surface-muted"></iconify-icon>
+        <input type="search" placeholder="Cari username pembeli..." class="w-full bg-transparent border-0 p-0 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:ring-0 focus:outline-none">
+      </label>
+
+      <!-- 2 clean white outline icons -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" aria-label="Scan QR" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-pill transition-colors duration-state-change">
+          <iconify-icon icon="solar:qr-code-linear" width="20" height="20"></iconify-icon>
+        </button>
+        <button type="button" aria-label="Notifikasi" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-pill transition-colors duration-state-change">
+          <iconify-icon icon="solar:bell-linear" width="20" height="20"></iconify-icon>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col px-5">
+      <!-- 2. Hero Metallic Dark Card -->
+      <section class="pt-2" aria-label="Owner Panel">
+        <div class="hero-metallic-sheen w-full border border-on-surface/[0.06] p-5 flex flex-col justify-between" style="border-radius: 22px;">
+          <div class="flex items-start justify-between">
+            <div class="flex flex-col">
+              <p data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Owner Panel</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted mt-0.5">Admin erdifive</p>
+            </div>
+            <button type="button" aria-label="Tambah user" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface hover:bg-on-surface/[0.08] transition-colors">
+              <iconify-icon icon="solar:add-square-linear" width="22" height="22"></iconify-icon>
+            </button>
+          </div>
+
+          <div class="pt-7 flex flex-col gap-2">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">124 User Aktif</h1>
+            <div class="flex items-center justify-between">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">4 Sender Global Online</p>
+              <span data-design-text-token="body-xs" class="px-2.5 py-0.5 rounded-full bg-on-surface/[0.08] border border-on-surface/[0.1] font-label text-body-xs tracking-wider text-on-surface">OWNER</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 2-Column Bento Row -->
+      <section class="pt-4 grid grid-cols-2 gap-3 items-stretch" aria-label="Statistik Pembeli">
+        <!-- Left card: Aktivitas Pembeli -->
+        <article class="rounded-lg bg-card-obsidian border border-on-surface/[0.06] p-4 flex flex-col justify-between gap-4">
+          <div>
+            <h2 data-design-text-token="label-md" class="font-headline text-label-md text-on-surface">Aktivitas Pembeli</h2>
+            <p data-design-text-token="body-xs" class="font-body text-body-xs text-on-surface-muted mt-0.5">Minggu ini</p>
+          </div>
+
+          <div class="flex items-center gap-1.5 pt-1" aria-label="Distribusi aktivitas">
+            <span class="h-3.5 flex-[4] rounded-full bg-on-surface"></span>
+            <span class="h-3.5 flex-[2.2] rounded-full bg-on-surface-muted"></span>
+            <span class="h-3.5 flex-[1.4] rounded-full bg-status-active"></span>
+            <span class="h-3.5 flex-[1.2] rounded-full bg-segment-slate"></span>
+          </div>
+        </article>
+
+        <!-- Right card: User Blacklist -->
+        <article class="rounded-lg bg-card-obsidian border border-on-surface/[0.06] p-4 flex flex-col justify-between gap-4">
+          <h2 data-design-text-token="label-md" class="font-headline text-label-md text-on-surface">User Blacklist</h2>
+
+          <div class="flex items-center justify-between gap-1.5">
+            <div class="flex items-center -space-x-2 shrink-0" aria-hidden="true">
+              <span class="w-6 h-6 rounded-full bg-surface-badge border border-card-obsidian flex items-center justify-center text-on-surface-muted">
+                <iconify-icon icon="solar:user-rounded-linear" width="12" height="12"></iconify-icon>
+              </span>
+              <span class="w-6 h-6 rounded-full bg-surface-badge border border-card-obsidian flex items-center justify-center text-on-surface-muted">
+                <iconify-icon icon="solar:user-rounded-linear" width="12" height="12"></iconify-icon>
+              </span>
+              <span class="w-6 h-6 rounded-full bg-surface-badge border border-card-obsidian flex items-center justify-center text-on-surface-muted">
+                <iconify-icon icon="solar:user-rounded-linear" width="12" height="12"></iconify-icon>
+              </span>
+            </div>
+
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-status-rose/10 border border-status-rose/25 shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-status-rose" aria-hidden="true"></span>
+              <span data-design-text-token="body-xs" class="font-label text-body-xs text-on-surface whitespace-nowrap">3 Terblokir</span>
+            </span>
+          </div>
+        </article>
+      </section>
+
+      <!-- 4. Controls & Sender Row -->
+      <section class="pt-4 flex items-stretch gap-3" aria-label="Kontrol Sender">
+        <!-- Left narrow column: 2 stacked dark square buttons -->
+        <div class="w-12 shrink-0 flex flex-col gap-3">
+          <button type="button" aria-label="QR Sender" class="w-12 h-12 rounded-md bg-card-obsidian border border-on-surface/[0.06] flex items-center justify-center text-on-surface hover:bg-surface-pill transition-colors">
+            <iconify-icon icon="solar:qr-code-linear" width="20" height="20"></iconify-icon>
+          </button>
+          <button type="button" aria-label="Tambah Sender" class="w-12 h-12 rounded-md bg-card-obsidian border border-on-surface/[0.06] flex items-center justify-center text-on-surface hover:bg-surface-pill transition-colors">
+            <iconify-icon icon="solar:add-circle-linear" width="20" height="20"></iconify-icon>
+          </button>
+        </div>
+
+        <!-- Middle square card: Sender Only Owner -->
+        <button type="button" class="flex-1 rounded-lg bg-card-obsidian border border-on-surface/[0.06] p-3.5 flex flex-col justify-between text-left hover:bg-surface transition-colors">
+          <span class="w-9 h-9 rounded-sm bg-surface-pill border border-on-surface/[0.06] flex items-center justify-center text-on-surface">
+            <iconify-icon icon="solar:lock-keyhole-linear" width="18" height="18"></iconify-icon>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface leading-snug">Sender Only Owner</span>
+        </button>
+
+        <!-- Right square card: Sender Global -->
+        <button type="button" class="flex-1 rounded-lg bg-card-obsidian border border-on-surface/[0.06] p-3.5 flex flex-col justify-between text-left hover:bg-surface transition-colors">
+          <span class="w-9 h-9 rounded-sm bg-surface-pill border border-on-surface/[0.06] flex items-center justify-center text-on-surface">
+            <iconify-icon icon="solar:globe-linear" width="18" height="18"></iconify-icon>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface leading-snug">Sender Global</span>
+        </button>
+      </section>
+
+      <!-- 5. Bottom Wide Banner Card: Pop-up Information -->
+      <section class="pt-4" aria-label="Pop-up Information">
+        <div class="rounded-lg bg-card-obsidian border border-on-surface/[0.06] p-4 relative overflow-hidden flex items-center justify-between">
+          <div class="relative z-10 max-w-[215px] flex flex-col gap-1.5">
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Pop-up Information</h2>
+            <p data-design-text-token="body-xs" class="font-body text-body-xs text-on-surface-muted leading-relaxed">
+              Umumkan kendala sistem atau info penting ke semua pembeli
+            </p>
+            <button type="button" class="mt-2 self-start px-3.5 py-1.5 rounded-full bg-pill-charcoal border border-on-surface/[0.08] font-label text-body-xs text-on-surface hover:bg-surface-badge transition-colors">
+              <span data-design-text-token="body-xs">Buat Pop-up</span>
+            </button>
+          </div>
+
+          <!-- Minimalist dark frosted glass sphere artwork -->
+          <div class="relative w-24 h-24 shrink-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
+            <div class="w-20 h-20 rounded-full frosted-glass-sphere border border-on-surface/[0.14] backdrop-blur-sm"></div>
+            <div class="absolute bottom-1 right-1 w-7 h-7 rounded-full obsidian-orb-accent border border-on-surface/[0.15]"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 6. Floating Expanding-Pill Navbar (4th tab active: Owner) -->
+    <nav aria-label="Navigasi utama" class="fixed left-1/2 -translate-x-1/2 z-30 w-full max-w-[390px] px-5" style="bottom: 18px;">
+      <div class="h-16 w-full rounded-full bg-nav-capsule border border-on-surface/[0.09] px-2.5 flex items-center justify-between">
+        <a href="#" aria-label="Home" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface hover:text-on-surface/80 transition-colors duration-state-change">
+          <iconify-icon icon="solar:home-2-linear" width="21" height="21"></iconify-icon>
+        </a>
+
+        <a href="#" aria-label="Kirim" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface hover:text-on-surface/80 transition-colors duration-state-change">
+          <iconify-icon icon="solar:plain-2-linear" width="21" height="21"></iconify-icon>
+        </a>
+
+        <a href="#" aria-label="Sender" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface hover:text-on-surface/80 transition-colors duration-state-change">
+          <iconify-icon icon="solar:smartphone-linear" width="21" height="21"></iconify-icon>
+        </a>
+
+        <!-- Active 4th tab: expanded inner pill -->
+        <a href="#" aria-current="page" class="rounded-full bg-surface-elevated inline-flex items-center gap-2 text-on-surface" style="padding: 10px 16px;">
+          <iconify-icon icon="solar:widget-2-bold" width="20" height="20"></iconify-icon>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Owner</span>
+        </a>
+
+        <a href="#" aria-label="Akun" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface hover:text-on-surface/80 transition-colors duration-state-change">
+          <iconify-icon icon="solar:user-rounded-linear" width="21" height="21"></iconify-icon>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+
+</body></html>

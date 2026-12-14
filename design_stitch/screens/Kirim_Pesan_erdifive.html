@@ -1,0 +1,278 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kirim Pesan — erdifive</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#0D0E10',
+        'obsidian': '#0B0B0D',
+        'on-canvas': '#F5F6F8',
+        'surface': '#16171A',
+        'card-obsidian': '#151619',
+        'surface-pill': '#1C1D21',
+        'surface-elevated': '#202125',
+        'pill-charcoal': '#24262B',
+        'surface-badge': '#26282E',
+        'segment-slate': '#3A3D45',
+        'bar-muted': '#24262B',
+        'bar-active': '#E6E8EC',
+        'nav-capsule': '#060608',
+        'status-active': '#5FA882',
+        'status-rose': '#C86D6D',
+        'on-surface': '#F5F6F8',
+        'on-surface-muted': '#8E929B',
+        'primary': '#F5F6F8',
+        'on-primary': '#0D0E10',
+        'border-subtle': '#222429',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-xs': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+  <style>
+    [hidden] { display: none !important; }
+    iconify-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-canvas relative flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- 1. Top Bar -->
+    <header class="px-5 pt-5 pb-3 relative flex items-center justify-center">
+      <h1 data-design-text-token="headline-sm" class="font-headline text-on-surface text-center" style="font-size: 18px; font-weight: 600; line-height: 24px;">Kirim Pesan</h1>
+
+      <button type="button" class="absolute right-5 top-1/2 -translate-y-1/2 mt-1 px-3.5 py-1.5 rounded-full bg-surface-elevated border border-on-surface/[0.06] font-label text-body-xs text-on-surface hover:bg-surface-badge transition-colors">Riwayat</button>
+    </header>
+
+    <main class="flex-1 flex flex-col px-5 gap-3.5 pt-2">
+      <!-- 2. Card 1 — 3-Column Summary Bar -->
+      <section aria-label="Ringkasan Pengiriman" class="rounded-lg bg-surface border border-on-surface/[0.06] py-3.5 grid grid-cols-3 divide-x divide-on-surface/[0.06]">
+        <div class="flex flex-col items-center justify-center gap-0.5 px-2">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tabular-nums">4</span>
+          <span data-design-text-token="body-xs" class="font-body text-body-xs text-on-surface-muted">Maks Pesan</span>
+        </div>
+        <div class="flex flex-col items-center justify-center gap-0.5 px-2">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tabular-nums">10 dtk</span>
+          <span data-design-text-token="body-xs" class="font-body text-body-xs text-on-surface-muted">Durasi</span>
+        </div>
+        <div class="flex flex-col items-center justify-center gap-0.5 px-2">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Global</span>
+          <span data-design-text-token="body-xs" class="font-body text-body-xs text-on-surface-muted">Sender</span>
+        </div>
+      </section>
+
+      <!-- 3. Card 2 — Jumlah Pesan Selector -->
+      <section class="rounded-lg bg-surface border border-on-surface/[0.06] p-4 flex flex-col gap-3" aria-label="Jumlah Pengiriman">
+        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Jumlah Pengiriman (Maks. 4)</p>
+        <div class="grid grid-cols-4 gap-2.5" role="radiogroup" aria-label="Pilih jumlah pengiriman">
+          <button type="button" data-qty="1" class="qty-pill h-10 rounded-full bg-surface-elevated text-on-surface-muted font-label text-label-md border border-on-surface/[0.06] hover:text-on-surface transition-colors">1x</button>
+          <button type="button" data-qty="2" aria-pressed="true" class="qty-pill h-10 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors">2x</button>
+          <button type="button" data-qty="3" class="qty-pill h-10 rounded-full bg-surface-elevated text-on-surface-muted font-label text-label-md border border-on-surface/[0.06] hover:text-on-surface transition-colors">3x</button>
+          <button type="button" data-qty="4" class="qty-pill h-10 rounded-full bg-surface-elevated text-on-surface-muted font-label text-label-md border border-on-surface/[0.06] hover:text-on-surface transition-colors">4x</button>
+        </div>
+      </section>
+
+      <!-- 4. Card 3 — Sumber Sender -->
+      <section class="rounded-lg bg-surface border border-on-surface/[0.06] p-4 flex flex-col gap-3" aria-label="Pilih Sumber Sender">
+        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Pilih Sumber Sender</p>
+        <div class="grid grid-cols-3 gap-2.5">
+          <button type="button" class="rounded bg-surface-elevated border border-on-surface/[0.06] py-3 px-2 flex flex-col items-center justify-center gap-1.5 text-on-surface-muted hover:text-on-surface transition-colors">
+            <iconify-icon icon="solar:smartphone-linear" width="20" height="20"></iconify-icon>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Pribadi</span>
+          </button>
+
+          <button type="button" aria-pressed="true" class="rounded bg-primary py-3 px-2 flex flex-col items-center justify-center gap-1.5 text-on-primary transition-colors">
+            <iconify-icon icon="solar:globe-bold" width="20" height="20"></iconify-icon>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Global</span>
+          </button>
+
+          <button type="button" class="rounded bg-surface-elevated border border-on-surface/[0.06] py-3 px-2 flex flex-col items-center justify-center gap-1.5 text-on-surface-muted hover:text-on-surface transition-colors">
+            <iconify-icon icon="solar:shield-check-linear" width="20" height="20"></iconify-icon>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Owner</span>
+          </button>
+        </div>
+
+        <div class="pt-1 flex items-center justify-between border-t border-on-surface/[0.06]">
+          <span data-design-text-token="body-xs" class="font-body text-body-xs text-on-surface-muted">Nomor Aktif</span>
+          <span class="inline-flex items-center gap-1.5 pt-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-status-active" aria-hidden="true"></span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">+62 812-8840-2190</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- 5. Card 4 — Toggle Row -->
+      <section class="rounded-lg bg-surface border border-on-surface/[0.06] px-4 py-3.5 flex items-center justify-between" aria-label="Template Salam Cepat">
+        <div class="flex items-center gap-2.5">
+          <iconify-icon icon="solar:stars-minimalistic-linear" width="19" height="19" class="text-on-surface"></iconify-icon>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Template Salam Cepat</span>
+        </div>
+
+        <button id="template-toggle" type="button" role="switch" aria-checked="true" aria-label="Aktifkan Template Salam Cepat" class="w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end transition-colors">
+          <span class="w-5 h-5 rounded-full bg-on-primary"></span>
+        </button>
+      </section>
+
+      <!-- 6. Card 5 — Detail Pengiriman -->
+      <section class="rounded-lg bg-surface border border-on-surface/[0.06] p-4 flex flex-col divide-y divide-on-surface/[0.06]" aria-label="Detail Pengiriman">
+        <!-- Row 1: Nomor Target -->
+        <div class="pb-3 flex items-center justify-between gap-3">
+          <label for="target-number" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted shrink-0">Nomor Target</label>
+          <input id="target-number" type="tel" inputmode="numeric" value="6285719204418" class="w-40 h-8 px-3 rounded-full bg-surface-elevated border border-on-surface/[0.06] text-right font-body text-body-sm text-on-surface tabular-nums focus:border-on-surface/25 focus:ring-0 focus:outline-none">
+        </div>
+
+        <!-- Row 2: Atur Jumlah -->
+        <div class="py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Atur Jumlah</span>
+            <div class="inline-flex items-center h-8 rounded-full bg-surface-elevated border border-on-surface/[0.06] divide-x divide-on-surface/[0.08]">
+              <button id="step-minus" type="button" aria-label="Kurangi jumlah" class="px-3 h-full text-on-surface hover:text-on-surface/70 font-label text-label-md">-</button>
+              <button id="step-plus" type="button" aria-label="Tambah jumlah" class="px-3 h-full text-on-surface hover:text-on-surface/70 font-label text-label-md">+</button>
+            </div>
+          </div>
+          <span id="qty-label" data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">2 pesan</span>
+        </div>
+
+        <!-- Row 3: Durasi Jeda -->
+        <div class="py-3 flex items-center justify-between gap-2">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Durasi Jeda</span>
+          <div class="flex items-center gap-2">
+            <span data-design-text-token="body-sm" class="h-8 px-3 rounded-full bg-surface-elevated border border-on-surface/[0.06] inline-flex items-center font-body text-body-sm text-on-surface tabular-nums">10</span>
+            <div class="inline-flex items-center h-8 p-0.5 rounded-full bg-surface-elevated border border-on-surface/[0.06]">
+              <button type="button" class="px-2.5 h-full rounded-full bg-primary text-on-primary font-label text-body-xs">Detik</button>
+              <button type="button" class="px-2.5 h-full rounded-full text-on-surface-muted font-body text-body-xs hover:text-on-surface">Menit</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 4: Model Pesan Ucapan -->
+        <div class="pt-3 flex flex-col gap-1.5">
+          <label for="greeting-preview" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Model Pesan Ucapan</label>
+          <input id="greeting-preview" type="text" value="Assalamualaikum, halo kak..." class="w-full h-9 px-3 rounded-sm bg-surface-elevated border border-on-surface/[0.06] font-body text-body-sm text-on-surface focus:border-on-surface/25 focus:ring-0 focus:outline-none">
+        </div>
+      </section>
+
+      <!-- 7. Full-width crisp white pill CTA -->
+      <div class="pt-1 pb-2">
+        <button id="send-cta" type="button" class="w-full rounded-full bg-primary text-on-primary font-label text-label-lg flex items-center justify-center transition-opacity duration-state-change hover:opacity-90 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40" style="height: 52px;">
+          <span data-design-text-token="label-lg">Kirim Pesan Salam</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Floating Expanding-Pill Navbar (2nd tab active: Kirim) -->
+    <nav aria-label="Navigasi utama" class="fixed left-1/2 -translate-x-1/2 z-30 w-full max-w-[390px] px-5" style="bottom: 18px;">
+      <div class="h-16 w-full rounded-full bg-nav-capsule border border-on-surface/[0.09] px-2.5 flex items-center justify-between">
+        <a href="#" aria-label="Home" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface hover:text-on-surface/80 transition-colors duration-state-change">
+          <iconify-icon icon="solar:home-2-linear" width="21" height="21"></iconify-icon>
+        </a>
+
+        <!-- Active 2nd tab: expanded inner pill -->
+        <a href="#" aria-current="page" class="rounded-full bg-surface-elevated inline-flex items-center gap-2 text-on-surface" style="padding: 10px 16px;">
+          <iconify-icon icon="solar:plain-2-bold" width="20" height="20"></iconify-icon>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Kirim</span>
+        </a>
+
+        <a href="#" aria-label="Sender" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface hover:text-on-surface/80 transition-colors duration-state-change">
+          <iconify-icon icon="solar:smartphone-linear" width="21" height="21"></iconify-icon>
+        </a>
+
+        <a href="#" aria-label="Owner" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface hover:text-on-surface/80 transition-colors duration-state-change">
+          <iconify-icon icon="solar:widget-2-linear" width="21" height="21"></iconify-icon>
+        </a>
+
+        <a href="#" aria-label="Akun" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface hover:text-on-surface/80 transition-colors duration-state-change">
+          <iconify-icon icon="solar:user-rounded-linear" width="21" height="21"></iconify-icon>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Success Popup Modal (opens when clicking Kirim Pesan Salam) -->
+    <div id="success-modal" hidden role="dialog" aria-modal="true" aria-labelledby="success-title" class="fixed inset-0 z-50 bg-canvas/80 backdrop-blur-sm flex items-center justify-center px-6">
+      <div class="w-full max-w-[310px] bg-surface border border-on-surface/[0.08] p-6 flex flex-col items-center text-center gap-4" style="border-radius: 24px;">
+        <div class="w-12 h-12 rounded-full bg-status-active/15 flex items-center justify-center text-status-active">
+          <iconify-icon icon="solar:check-circle-bold" width="32" height="32"></iconify-icon>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h2 id="success-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Success</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Pesan salam berhasil dijadwalkan</p>
+        </div>
+        <button id="close-modal" type="button" class="w-full h-11 rounded-full bg-primary text-on-primary font-label text-label-md hover:opacity-90 transition-opacity">Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sendBtn = document.getElementById('send-cta');
+      var modal = document.getElementById('success-modal');
+      var closeBtn = document.getElementById('close-modal');
+      if (sendBtn && modal && closeBtn) {
+        sendBtn.addEventListener('click', function () { modal.hidden = false; });
+        closeBtn.addEventListener('click', function () { modal.hidden = true; });
+      }
+    })();
+  </script>
+
+
+</body></html>

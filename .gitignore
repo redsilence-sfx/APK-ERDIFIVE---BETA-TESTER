@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+backend_bot/node_modules/
+backend_bot/sessions/
+mobile_app/.env.json
+.antislop-pixel/

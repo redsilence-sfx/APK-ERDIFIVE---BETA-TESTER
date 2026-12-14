@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to erdifive</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#0D0E10',
+        'obsidian': '#0B0B0D',
+        'on-canvas': '#F5F6F8',
+        'surface': '#16171A',
+        'card-obsidian': '#151619',
+        'surface-pill': '#1C1D21',
+        'surface-elevated': '#202125',
+        'pill-charcoal': '#24262B',
+        'surface-badge': '#26282E',
+        'segment-slate': '#3A3D45',
+        'bar-muted': '#24262B',
+        'bar-active': '#E6E8EC',
+        'nav-capsule': '#060608',
+        'status-active': '#5FA882',
+        'status-rose': '#C86D6D',
+        'on-surface': '#F5F6F8',
+        'on-surface-muted': '#8E929B',
+        'primary': '#F5F6F8',
+        'on-primary': '#0D0E10',
+        'border-subtle': '#222429',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-xs': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    .hero-edge-blur {
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 1) 100%);
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 1) 100%);
+    }
+    .hero-edge-scrim {
+      background: linear-gradient(
+        to bottom,
+        rgba(13, 14, 16, 0) 45%,
+        rgba(13, 14, 16, 0.45) 72%,
+        rgba(13, 14, 16, 0.88) 90%,
+        #0D0E10 100%
+      );
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <main class="min-h-[884px] w-full max-w-[390px] mx-auto bg-canvas flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Upper 58%: 3D obsidian & translucent glass artwork fading into #0D0E10 -->
+    <section class="relative w-full h-[512px] min-h-[460px] overflow-hidden shrink-0" data-stitch-vh="h-[512px]===h-[58vh]">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBCMini8bx18OAg6UtNfxJE-4ni0H4ypv52PewEWbaNG1oHTNwzndN6JRU66PxNSLa57JTi0hymBwvOOIDPlWCp-387CjX82k03EhVMbYhvS2jSbwpig6R8DJD4rH7ZZd75-e4VKV58Qv8DfrjkomS2V1AUYahja_cnsRAySTK3sX7JaYzCw-uXzICAY9zn81-36YWUvSFNzso3yu84j9Mx6raYelrug3qO13YB6ow2cgqGG9r2ErHRQZth" alt="Monochrome 3D obsidian and translucent glass sculpture" class="w-full h-full object-cover object-top select-none">
+      <div class="absolute inset-x-0 bottom-0 h-32 backdrop-blur-md hero-edge-blur pointer-events-none"></div>
+      <div class="absolute inset-0 hero-edge-scrim pointer-events-none"></div>
+    </section>
+
+    <!-- Lower 42%: Generous whitespace, centered title & subtitle, bottom full-width pill CTA -->
+    <section class="flex-1 flex flex-col justify-between px-page-margin pt-gutter-sm pb-gutter-xl bg-canvas">
+      <div class="flex flex-col items-center text-center gap-gutter-md pt-gutter-md">
+        <h1 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">Welcome to erdifive</h1>
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty max-w-[285px]">Kirim pesan salam WhatsApp otomatis dengan sistem koneksi yang stabil.</p>
+      </div>
+
+      <div class="w-full pt-gutter-lg">
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full h-[54px] rounded-full bg-primary text-on-primary font-label text-label-lg flex items-center justify-center transition-opacity duration-state-change ease-state-change hover:opacity-90 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40">
+          <span data-design-text-token="label-lg">Next</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+
+</body></html>
