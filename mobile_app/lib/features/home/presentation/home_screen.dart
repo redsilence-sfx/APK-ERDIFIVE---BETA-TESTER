@@ -2,7 +2,6 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:solar_icons/solar_icons.dart';
 import '../../../core/network/dio_client.dart';
 import '../../../core/providers/core_providers.dart';
 import '../../../core/theme/app_colors.dart';
@@ -12,6 +11,7 @@ import '../../../core/widgets/navbar_switcher_sheet.dart';
 import '../../auth/presentation/auth_provider.dart';
 import '../../sender/presentation/add_sender_pairing_sheet.dart';
 import '../data/home_provider.dart';
+import 'figma_home_icons.dart';
 import 'frosted_glass_box.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
@@ -37,12 +37,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final homeAsync = ref.watch(homeDashboardProvider);
     final activeAnn = ref.watch(activeAnnouncementProvider);
 
-    final username = homeAsync.valueOrNull?.user.username ??
-        authUser?.username ??
-        'user';
-    final isOwner = homeAsync.valueOrNull?.user.isOwner ??
-        authUser?.isOwner ??
-        false;
+    final username =
+        homeAsync.valueOrNull?.user.username ?? authUser?.username ?? 'user';
+    final isOwner =
+        homeAsync.valueOrNull?.user.isOwner ?? authUser?.isOwner ?? false;
     final sendersActive = homeAsync.valueOrNull?.sendersActive ?? 0;
     final statusHeadline =
         sendersActive > 0 ? 'Koneksi Stabil' : 'Menunggu Sender';
@@ -50,7 +48,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     return Stack(
       fit: StackFit.expand,
       children: [
-        // Full-bleed ocean wave background provided by user
+        // Exact full-bleed background from ui_home_baru/background/bg_home.jpeg
         Image.asset(
           'assets/images/bg_home.jpeg',
           fit: BoxFit.cover,
@@ -66,39 +64,46 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               await ref.read(homeDashboardProvider.future);
             },
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 116),
+              padding: const EdgeInsets.fromLTRB(20, 10, 20, 116),
               children: [
-                // 1. Top Header Bar (Left sliders, Center frosted pill, Right gear circle)
+                // 1. Top Header Bar (1:1 Figma: Sliders | Frosted 2-icon Pill | Frosted Gear Circle)
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    IconButton(
-                      tooltip: 'Ganti gaya navigasi',
-                      onPressed: () => showNavbarSwitcherSheet(context),
-                      style: IconButton.styleFrom(
-                        minimumSize: const Size(44, 44),
-                      ),
-                      icon: const Icon(
-                        SolarIconsOutline.tuning_2,
-                        size: 22,
-                        color: AppColors.textWhite,
+                    Semantics(
+                      button: true,
+                      label: 'Ganti gaya navigasi',
+                      child: InkWell(
+                        onTap: () => showNavbarSwitcherSheet(context),
+                        borderRadius: BorderRadius.circular(999),
+                        child: const SizedBox(
+                          width: 44,
+                          height: 44,
+                          child: Center(
+                            child: FigmaHomeIcon(
+                              FigmaHomeIconType.sliders,
+                              size: 22,
+                              color: AppColors.textWhite,
+                            ),
+                          ),
+                        ),
                       ),
                     ),
-                    // Center frosted glass 2-icon pill
+                    // Center Liquid Glass 2-icon pill
                     FrostedGlassBox(
                       height: 44,
                       borderRadius: 999,
-                      blurSigma: 16,
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      blurSigma: 20,
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
                       gradient: const LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
                         colors: [
-                          Color(0x52FFFFFF),
-                          Color(0x22FFFFFF),
+                          Color(0x3CD9D9D9),
+                          Color(0x14FFFFFF),
                         ],
                       ),
-                      borderColor: const Color(0x75FFFFFF),
+                      borderColor: const Color(0x88FFFFFF),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -131,9 +136,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               child: Stack(
                                 clipBehavior: Clip.none,
                                 children: [
-                                  const Icon(
-                                    SolarIconsOutline.chatSquareArrow,
-                                    size: 20,
+                                  const FigmaHomeIcon(
+                                    FigmaHomeIconType.chatPointer,
+                                    size: 21,
                                     color: AppColors.textWhite,
                                   ),
                                   if (activeAnn != null && activeAnn.isActive)
@@ -162,9 +167,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                 horizontal: 10,
                                 vertical: 8,
                               ),
-                              child: Icon(
-                                SolarIconsBold.widget_2,
-                                size: 19,
+                              child: FigmaHomeIcon(
+                                FigmaHomeIconType.notifCard,
+                                size: 20,
                                 color: AppColors.textWhite,
                               ),
                             ),
@@ -172,7 +177,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         ],
                       ),
                     ),
-                    // Right frosted glass circular settings button
+                    // Right Liquid Glass circular Settings gear
                     Semantics(
                       button: true,
                       label: 'Pengaturan Akun',
@@ -183,19 +188,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           width: 44,
                           height: 44,
                           borderRadius: 999,
-                          blurSigma: 14,
+                          blurSigma: 20,
                           gradient: LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
                             colors: [
-                              Color(0x45FFFFFF),
-                              Color(0x1CFFFFFF),
+                              Color(0x38D9D9D9),
+                              Color(0x10FFFFFF),
                             ],
                           ),
-                          borderColor: Color(0x70FFFFFF),
+                          borderColor: Color(0x88FFFFFF),
                           child: Center(
-                            child: Icon(
-                              SolarIconsBold.settings,
+                            child: FigmaHomeIcon(
+                              FigmaHomeIconType.gear,
                               size: 21,
                               color: AppColors.textWhite,
                             ),
@@ -220,19 +225,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             TextSpan(
                               text: 'Halo, ',
                               style: AppTypography.headlineLg.copyWith(
-                                fontSize: 31,
-                                height: 1.15,
-                                fontWeight: FontWeight.w400,
-                                color: AppColors.onPrimary,
+                                fontSize: 32,
+                                height: 1.12,
+                                fontWeight: FontWeight.w300,
+                                color: Colors.black,
                               ),
                             ),
                             TextSpan(
                               text: '@$username',
                               style: AppTypography.headlineLg.copyWith(
-                                fontSize: 31,
-                                height: 1.15,
+                                fontSize: 32,
+                                height: 1.12,
                                 fontWeight: FontWeight.w700,
-                                color: AppColors.onPrimary,
+                                color: Colors.black,
                               ),
                             ),
                           ],
@@ -244,10 +249,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       Text(
                         statusHeadline,
                         style: AppTypography.headlineLg.copyWith(
-                          fontSize: 31,
-                          height: 1.15,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.onPrimary,
+                          fontSize: 32,
+                          height: 1.12,
+                          fontWeight: FontWeight.w300,
+                          color: Colors.black,
                         ),
                       ),
                     ],
@@ -256,13 +261,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
                 const SizedBox(height: 28),
 
-                // 3. Row of 5 Circular Frosted Quick-Action Buttons
+                // 3. 5 Circular Neutral Smoked-Glass Quick-Action Buttons (1:1 Figma)
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _QuickCircleAction(
-                      icon: Icons.add,
+                      icon: FigmaHomeIconType.plus,
                       label: 'Add Sender',
                       onTap: () => showAddSenderPairingSheet(
                         context,
@@ -270,22 +275,22 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       ),
                     ),
                     _QuickCircleAction(
-                      icon: SolarIconsOutline.global,
+                      icon: FigmaHomeIconType.globeStand,
                       label: 'Global 1',
                       onTap: () => context.go('/composer'),
                     ),
                     _QuickCircleAction(
-                      icon: SolarIconsOutline.serverSquare,
+                      icon: FigmaHomeIconType.serverBox,
                       label: 'Global 2',
                       onTap: () => context.go('/senders'),
                     ),
                     _QuickCircleAction(
-                      icon: SolarIconsOutline.userRounded,
+                      icon: FigmaHomeIconType.userOutline,
                       label: 'Pribadi',
                       onTap: () => context.go('/senders'),
                     ),
                     _QuickCircleAction(
-                      icon: SolarIconsOutline.crown,
+                      icon: FigmaHomeIconType.crown,
                       label: 'Owner',
                       onTap: () {
                         if (isOwner) {
@@ -304,10 +309,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
                 const SizedBox(height: 24),
 
-                // 4. Main Content (Loading / Error / Data)
+                // 4. Main Content (Carousel Card + 2 Liquid Glass Bento Cards)
                 homeAsync.when(
                   loading: () => const FrostedGlassBox(
-                    height: 152,
+                    height: 154,
                     borderRadius: 24,
                     child: Center(
                       child: Column(
@@ -315,12 +320,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         children: [
                           CircularProgressIndicator(
                             strokeWidth: 2,
-                            color: AppColors.onPrimary,
+                            color: Colors.black,
                           ),
                           SizedBox(height: 10),
                           Text(
                             'Memuat ringkasan akun...',
-                            style: TextStyle(color: AppColors.onPrimary),
+                            style: TextStyle(color: Colors.black),
                           ),
                         ],
                       ),
@@ -335,14 +340,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         Text(
                           'Gagal memuat beranda',
                           style: AppTypography.headlineSm.copyWith(
-                            color: AppColors.onPrimary,
+                            color: Colors.black,
                           ),
                         ),
                         const SizedBox(height: 6),
                         Text(
                           extractApiError(err),
                           style: AppTypography.bodySm.copyWith(
-                            color: AppColors.onPrimary.withValues(alpha: 0.78),
+                            color: Colors.black.withValues(alpha: 0.78),
                           ),
                         ),
                         const SizedBox(height: 14),
@@ -350,7 +355,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           height: 44,
                           child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.onPrimary,
+                              backgroundColor: Colors.black,
                               foregroundColor: AppColors.textWhite,
                             ),
                             onPressed: () =>
@@ -363,146 +368,40 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ),
                   data: (data) => Column(
                     children: [
-                      // Big Frosted Glass Carousel Card (1:1 Figma proportion)
+                      // Clean Carousel Card with carousel_card_1.png (NO corner badge box!)
                       SizedBox(
-                        height: 148,
-                        child: PageView(
+                        height: 154,
+                        child: PageView.builder(
                           controller: _carouselCtrl,
+                          itemCount: 3,
                           onPageChanged: (i) => setState(() => _slideIndex = i),
-                          children: [
-                            // Slide 1: Clean frosted hero status card
-                            FrostedGlassBox(
-                              borderRadius: 24,
-                              padding: const EdgeInsets.all(20),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Flexible(
-                                        child: Container(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 10,
-                                            vertical: 5,
-                                          ),
-                                          decoration: BoxDecoration(
-                                            color: const Color(0x5513242E),
-                                            borderRadius:
-                                                BorderRadius.circular(999),
-                                          ),
-                                          child: Row(
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: [
-                                              Container(
-                                                width: 6,
-                                                height: 6,
-                                                decoration: BoxDecoration(
-                                                  color: data.sendersActive > 0
-                                                      ? AppColors.statusSuccess
-                                                      : AppColors.statusDanger,
-                                                  shape: BoxShape.circle,
-                                                ),
-                                              ),
-                                              const SizedBox(width: 6),
-                                              Flexible(
-                                                child: Text(
-                                                  data.sendersActive > 0
-                                                      ? 'erdifive Active'
-                                                      : 'Sender Offline',
-                                                  overflow: TextOverflow.ellipsis,
-                                                  style: AppTypography.bodyXs
-                                                      .copyWith(
-                                                    color: AppColors.textWhite,
-                                                  ),
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                      const SizedBox(width: 8),
-                                      Text(
-                                        '${data.totalMessagesInRange} Pesan',
-                                        style: AppTypography.labelMd.copyWith(
-                                          color: AppColors.onPrimary,
-                                          fontWeight: FontWeight.w700,
-                                          fontFeatures:
-                                              AppTypography.tabularNums,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        'Aktivitas ${data.range}',
-                                        style: AppTypography.titleMd.copyWith(
-                                          color: AppColors.onPrimary,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 2),
-                                      Text(
-                                        '${data.sendersActive} dari ${data.sendersTotal} sender siap kirim',
-                                        style: AppTypography.bodySm.copyWith(
-                                          color: AppColors.onPrimary
-                                              .withValues(alpha: 0.72),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                            // Slide 2: Compact 7-day bar chart inside frosted glass
-                            FrostedGlassBox(
-                              borderRadius: 24,
-                              padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
-                              child: _FrostedMiniChart(
-                                points: data.chart,
-                                totalMessages: data.totalMessagesInRange,
-                              ),
-                            ),
-                            // Slide 3: Quick Send shortcut
-                            InkWell(
-                              onTap: () => context.go('/composer'),
-                              borderRadius: BorderRadius.circular(24),
-                              child: FrostedGlassBox(
-                                borderRadius: 24,
-                                padding: const EdgeInsets.all(20),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text(
-                                      'Kirim Pesan Salam',
-                                      style: AppTypography.titleLg.copyWith(
-                                        color: AppColors.onPrimary,
-                                      ),
-                                    ),
-                                    Text(
-                                      'Ketuk untuk menjadwalkan 1x sampai 4x pesan otomatis',
-                                      style: AppTypography.bodySm.copyWith(
-                                        color: AppColors.onPrimary
-                                            .withValues(alpha: 0.75),
-                                      ),
-                                    ),
-                                  ],
+                          itemBuilder: (context, index) {
+                            return Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(24),
+                                border: Border.all(
+                                  color: const Color(0x88FFFFFF),
+                                  width: 1.05,
                                 ),
                               ),
-                            ),
-                          ],
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(23),
+                                child: Image.asset(
+                                  'assets/images/carousel_card_1.png',
+                                  fit: BoxFit.cover,
+                                  alignment: index == 0
+                                      ? Alignment.center
+                                      : index == 1
+                                          ? Alignment.topCenter
+                                          : Alignment.bottomCenter,
+                                ),
+                              ),
+                            );
+                          },
                         ),
                       ),
                       const SizedBox(height: 12),
-                      // Minimal centered carousel indicator pill (matches Figma)
+                      // Minimal centered carousel pagination pill (1:1 Figma)
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: List.generate(3, (i) {
@@ -514,8 +413,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             height: 5,
                             decoration: BoxDecoration(
                               color: active
-                                  ? const Color(0xE0FFFFFF)
-                                  : const Color(0x66FFFFFF),
+                                  ? const Color(0xD9FFFFFF)
+                                  : const Color(0x55FFFFFF),
                               borderRadius: BorderRadius.circular(999),
                             ),
                           );
@@ -524,15 +423,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
                       const SizedBox(height: 20),
 
-                      // 5. 2-Column Frosted Glass Bento Cards (exact Figma layout)
+                      // 5. 2-Column Crystal-Clear Liquid Glass Bento Cards (1:1 Figma)
                       Row(
                         children: [
                           Expanded(
                             child: _GlassStatCard(
                               iconWidget: Image.asset(
                                 'assets/icons/nav_ring.png',
-                                width: 20,
-                                height: 20,
+                                width: 22,
+                                height: 22,
                                 color: AppColors.textWhite,
                               ),
                               value: '${data.sendersActive} Aktif',
@@ -543,9 +442,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           const SizedBox(width: 14),
                           Expanded(
                             child: _GlassStatCard(
-                              iconWidget: const Icon(
-                                SolarIconsOutline.calendarDate,
-                                size: 20,
+                              iconWidget: const FigmaHomeIcon(
+                                FigmaHomeIconType.calendarCode,
+                                size: 21,
                                 color: AppColors.textWhite,
                               ),
                               value: data.user.remainingLabel,
@@ -568,7 +467,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 }
 
 class _QuickCircleAction extends StatelessWidget {
-  final IconData icon;
+  final FigmaHomeIconType icon;
   final String label;
   final VoidCallback onTap;
 
@@ -590,19 +489,21 @@ class _QuickCircleAction extends StatelessWidget {
             children: [
               ClipOval(
                 child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+                  filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
                   child: Container(
-                    width: 52,
-                    height: 52,
-                    decoration: BoxDecoration(
+                    width: 54,
+                    height: 54,
+                    decoration: const BoxDecoration(
                       shape: BoxShape.circle,
-                      color: const Color(0x8A1D313B),
-                      border: Border.all(
-                        color: const Color(0x40FFFFFF),
-                        width: 1,
+                      color: Color(0x61000000),
+                    ),
+                    child: Center(
+                      child: FigmaHomeIcon(
+                        icon,
+                        size: 24,
+                        color: AppColors.textWhite,
                       ),
                     ),
-                    child: Icon(icon, size: 22, color: AppColors.textWhite),
                   ),
                 ),
               ),
@@ -613,8 +514,8 @@ class _QuickCircleAction extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
                 style: AppTypography.bodyXs.copyWith(
-                  color: AppColors.onPrimary,
-                  fontWeight: FontWeight.w600,
+                  color: Colors.black,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
             ],
@@ -644,7 +545,7 @@ class _GlassStatCard extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(24),
       child: FrostedGlassBox(
-        height: 158,
+        height: 162,
         borderRadius: 24,
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -652,12 +553,11 @@ class _GlassStatCard extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
+              width: 42,
+              height: 42,
+              decoration: const BoxDecoration(
                 shape: BoxShape.circle,
-                color: const Color(0x8A1D313B),
-                border: Border.all(color: const Color(0x35FFFFFF)),
+                color: Color(0x66000000),
               ),
               child: Center(child: iconWidget),
             ),
@@ -669,9 +569,9 @@ class _GlassStatCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.titleLg.copyWith(
-                    fontSize: 22,
+                    fontSize: 21,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.onPrimary,
+                    color: Colors.black,
                     fontFeatures: AppTypography.tabularNums,
                   ),
                 ),
@@ -681,8 +581,8 @@ class _GlassStatCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.bodySm.copyWith(
-                    color: AppColors.onPrimary.withValues(alpha: 0.72),
-                    fontWeight: FontWeight.w500,
+                    color: Colors.black.withValues(alpha: 0.72),
+                    fontWeight: FontWeight.w400,
                   ),
                 ),
               ],
@@ -690,79 +590,6 @@ class _GlassStatCard extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-class _FrostedMiniChart extends StatelessWidget {
-  final List<DailyPoint> points;
-  final int totalMessages;
-
-  const _FrostedMiniChart({
-    required this.points,
-    required this.totalMessages,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final visible =
-        points.length > 7 ? points.sublist(points.length - 7) : points;
-    var maxCount = 0;
-    for (final p in visible) {
-      if (p.count > maxCount) maxCount = p.count;
-    }
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              'Grafik Pengiriman',
-              style: AppTypography.labelMd.copyWith(
-                color: AppColors.onPrimary,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            Text(
-              '$totalMessages Pesan',
-              style: AppTypography.bodyXs.copyWith(
-                color: AppColors.onPrimary,
-                fontWeight: FontWeight.w700,
-                fontFeatures: AppTypography.tabularNums,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        Expanded(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: visible.map((p) {
-              final ratio = maxCount == 0 ? 0.18 : (p.count / maxCount);
-              final isPeak = maxCount > 0 && p.count == maxCount;
-              return Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  child: FractionallySizedBox(
-                    heightFactor: ratio.clamp(0.18, 1.0),
-                    alignment: Alignment.bottomCenter,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: isPeak
-                            ? AppColors.onPrimary
-                            : AppColors.onPrimary.withValues(alpha: 0.30),
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                    ),
-                  ),
-                ),
-              );
-            }).toList(),
-          ),
-        ),
-      ],
     );
   }
 }

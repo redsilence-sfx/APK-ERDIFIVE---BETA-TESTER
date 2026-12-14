@@ -107,7 +107,6 @@ void main() {
     expect(find.text('Add Sender'), findsOneWidget);
     expect(find.text('1 Aktif'), findsOneWidget);
     expect(find.text('Sender Terhubung'), findsOneWidget);
-    expect(find.text('7 Pesan'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
