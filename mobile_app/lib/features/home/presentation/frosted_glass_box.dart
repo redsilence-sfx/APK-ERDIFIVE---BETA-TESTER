@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 /// Exact Figma Liquid Glass container (`bingkai blur`):
 /// backdrop-blur 28px, linear gradient rgba(217,217,217,0.20) -> rgba(255,255,255,0),
-/// 1px solid white border, and shadow 0 24 56 rgba(0,0,0,0.25).
+/// optional 1px solid white border, and shadow 0 24 56 rgba(0,0,0,0.25).
 class FrostedGlassBox extends StatelessWidget {
   final Widget child;
   final double borderRadius;
@@ -11,6 +11,7 @@ class FrostedGlassBox extends StatelessWidget {
   final double? width;
   final double? height;
   final double blurSigma;
+  final bool showBorder;
 
   const FrostedGlassBox({
     super.key,
@@ -20,6 +21,7 @@ class FrostedGlassBox extends StatelessWidget {
     this.width,
     this.height,
     this.blurSigma = 28,
+    this.showBorder = true,
   });
 
   @override
@@ -45,7 +47,9 @@ class FrostedGlassBox extends StatelessWidget {
             padding: padding,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(borderRadius),
-              border: Border.all(color: Colors.white, width: 1),
+              border: showBorder
+                  ? Border.all(color: Colors.white, width: 1)
+                  : null,
               gradient: const LinearGradient(
                 begin: Alignment(0.14, -1.0),
                 end: Alignment(-0.14, 1.0),

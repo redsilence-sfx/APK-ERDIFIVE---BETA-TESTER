@@ -103,10 +103,9 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Koneksi Stabil'), findsOneWidget);
-    expect(find.text('Add Sender'), findsOneWidget);
-    expect(find.text('1 Aktif'), findsOneWidget);
-    expect(find.text('Sender Terhubung'), findsOneWidget);
+    expect(find.text('To Erdifive.'), findsOneWidget);
+    expect(find.text('Gunakan Sender'), findsOneWidget);
+    expect(find.text('Paket Aktif'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

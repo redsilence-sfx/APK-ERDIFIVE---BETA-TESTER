@@ -12,6 +12,7 @@ import '../../auth/presentation/auth_provider.dart';
 import '../../sender/presentation/add_sender_pairing_sheet.dart';
 import '../data/home_provider.dart';
 import 'frosted_glass_box.dart';
+import 'home_featured_card.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -21,12 +22,12 @@ class HomeScreen extends ConsumerStatefulWidget {
 }
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
-  final _carouselCtrl = PageController();
-  int _slideIndex = 0;
+  final _searchCtrl = TextEditingController();
+  String _selectedChip = 'owner';
 
   @override
   void dispose() {
-    _carouselCtrl.dispose();
+    _searchCtrl.dispose();
     super.dispose();
   }
 
@@ -40,58 +41,37 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         homeAsync.valueOrNull?.user.username ?? authUser?.username ?? 'user';
     final isOwner =
         homeAsync.valueOrNull?.user.isOwner ?? authUser?.isOwner ?? false;
-    final sendersActive = homeAsync.valueOrNull?.sendersActive ?? 0;
-    final statusHeadline =
-        sendersActive > 0 ? 'Koneksi Stabil' : 'Menunggu Sender';
 
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        // Exact Figma background (ui_home_baru/background/bg_home.jpeg)
-        Image.asset(
-          'assets/images/bg_home.jpeg',
-          fit: BoxFit.cover,
-          alignment: Alignment.center,
-        ),
-        SafeArea(
-          bottom: false,
-          child: RefreshIndicator(
-            color: Colors.black,
-            backgroundColor: const Color(0xEEFFFFFF),
-            onRefresh: () async {
-              ref.invalidate(homeDashboardProvider);
-              await ref.read(homeDashboardProvider.future);
-            },
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 118),
-              children: [
-                // 1. Header - Top Bar (node 770:1132)
-                SizedBox(
-                  height: 44,
-                  child: Row(
+    return ColoredBox(
+      color: Colors.white,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          // Exact Figma background (node 803:1262, opacity 0.90)
+          Opacity(
+            opacity: 0.90,
+            child: Image.asset(
+              'assets/home_v2/bg_home_v2.png',
+              fit: BoxFit.cover,
+              alignment: Alignment.topCenter,
+            ),
+          ),
+          SafeArea(
+            bottom: false,
+            child: RefreshIndicator(
+              color: Colors.black,
+              backgroundColor: const Color(0xEEFFFFFF),
+              onRefresh: () async {
+                ref.invalidate(homeDashboardProvider);
+                await ref.read(homeDashboardProvider.future);
+              },
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 120),
+                children: [
+                  // 1. Header - Top Bar (node 803:1339: Left 91x40 Glass Pill | Right 40x40 Gear Circle)
+                  Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      // Left: Ganti gaya navigasi (node 770:1136)
-                      Semantics(
-                        button: true,
-                        label: 'Ganti gaya navigasi',
-                        child: InkWell(
-                          onTap: () => showNavbarSwitcherSheet(context),
-                          borderRadius: BorderRadius.circular(999),
-                          child: SizedBox(
-                            width: 36,
-                            height: 36,
-                            child: Center(
-                              child: SvgPicture.asset(
-                                'assets/icons/figma/top_sliders.svg',
-                                width: 17.92,
-                                height: 14.58,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      // Center: icon_atas (91x40 Liquid Glass pill, node 785:2836)
                       FrostedGlassBox(
                         width: 91,
                         height: 40,
@@ -103,16 +83,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               top: 9,
                               child: Semantics(
                                 button: true,
-                                label: 'Riwayat Pengiriman',
+                                label: 'Ganti gaya navigasi',
                                 child: InkWell(
-                                  onTap: () => context.go('/history'),
+                                  onTap: () => showNavbarSwitcherSheet(context),
                                   borderRadius: BorderRadius.circular(8),
                                   child: SizedBox(
                                     width: 22,
                                     height: 22,
                                     child: Center(
                                       child: SvgPicture.asset(
-                                        'assets/icons/figma/top_app_window_cursor.svg',
+                                        'assets/home_v2/top_app_window_cursor_dark.svg',
                                         width: 20.17,
                                         height: 18.52,
                                       ),
@@ -155,7 +135,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                     clipBehavior: Clip.none,
                                     children: [
                                       SvgPicture.asset(
-                                        'assets/icons/figma/top_notif_lines.svg',
+                                        'assets/home_v2/top_notif_lines_dark.svg',
                                         width: 22.41,
                                         height: 22.41,
                                       ),
@@ -181,7 +161,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           ],
                         ),
                       ),
-                      // Right: Settings circle (40x40 Liquid Glass, node 785:2804)
                       Semantics(
                         button: true,
                         label: 'Pengaturan Akun',
@@ -194,7 +173,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             borderRadius: 999,
                             child: Center(
                               child: SvgPicture.asset(
-                                'assets/icons/figma/top_setting.svg',
+                                'assets/home_v2/top_setting_dark.svg',
                                 width: 20.17,
                                 height: 19.46,
                               ),
@@ -204,360 +183,409 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       ),
                     ],
                   ),
-                ),
 
-                const SizedBox(height: 34),
+                  const SizedBox(height: 28),
 
-                // 2. Section - Status Akun (node 785:2520)
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text.rich(
-                      TextSpan(
-                        children: [
-                          TextSpan(
-                            text: 'Halo, ',
-                            style: AppTypography.headlineLg.copyWith(
-                              fontSize: 32,
-                              height: 31 / 32,
-                              letterSpacing: -0.4,
-                              fontWeight: FontWeight.w300,
-                              color: Colors.black,
+                  // 2. Greeting Display (node 803:1382: "Welcome, @username" / "To Erdifive.")
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(
+                              text: 'Welcome, ',
+                              style: AppTypography.headlineLg.copyWith(
+                                fontSize: 32,
+                                height: 31 / 32,
+                                letterSpacing: -0.4,
+                                fontWeight: FontWeight.w300,
+                                color: Colors.black,
+                              ),
                             ),
-                          ),
-                          TextSpan(
-                            text: '@$username',
-                            style: AppTypography.headlineLg.copyWith(
-                              fontSize: 32,
-                              height: 31 / 32,
-                              letterSpacing: -0.4,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.black,
+                            TextSpan(
+                              text: '@$username',
+                              style: AppTypography.headlineLg.copyWith(
+                                fontSize: 32,
+                                height: 31 / 32,
+                                letterSpacing: -0.4,
+                                fontWeight: FontWeight.w700,
+                                color: Colors.black,
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      statusHeadline,
-                      style: AppTypography.headlineLg.copyWith(
-                        fontSize: 32,
-                        height: 31 / 32,
-                        letterSpacing: -0.4,
-                        fontWeight: FontWeight.w300,
-                        color: Colors.black,
+                      const SizedBox(height: 2),
+                      Text(
+                        'To Erdifive.',
+                        style: AppTypography.headlineLg.copyWith(
+                          fontSize: 32,
+                          height: 31 / 32,
+                          letterSpacing: -0.4,
+                          fontWeight: FontWeight.w300,
+                          color: Colors.black,
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-
-                const SizedBox(height: 34),
-
-                // 3. Section - Daftar Sender Cepat (node 785:2752: 5 circles #26282e80, 48x48)
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _QuickCircleAction(
-                      svgAsset: 'assets/icons/figma/circle_add_sender.svg',
-                      iconWidth: 14.63,
-                      iconHeight: 14.63,
-                      label: 'Add Sender',
-                      onTap: () => showAddSenderPairingSheet(
-                        context,
-                        isOwner: isOwner,
-                      ),
-                    ),
-                    _QuickCircleAction(
-                      svgAsset: 'assets/icons/figma/circle_global1.svg',
-                      iconWidth: 17.88,
-                      iconHeight: 19.71,
-                      label: 'Global 1',
-                      onTap: () => context.go('/composer'),
-                    ),
-                    _QuickCircleAction(
-                      svgAsset: 'assets/icons/figma/circle_global2.svg',
-                      iconWidth: 18.81,
-                      iconHeight: 17.06,
-                      label: 'Global 2',
-                      onTap: () => context.go('/senders'),
-                    ),
-                    _QuickCircleAction(
-                      svgAsset: 'assets/icons/figma/circle_pribadi.svg',
-                      iconWidth: 15.31,
-                      iconHeight: 18.81,
-                      label: 'Pribadi',
-                      onTap: () => context.go('/senders'),
-                    ),
-                    _QuickCircleAction(
-                      svgAsset: 'assets/icons/figma/circle_owner.svg',
-                      iconWidth: 21,
-                      iconHeight: 21,
-                      label: 'Owner',
-                      onTap: () {
-                        if (isOwner) {
-                          context.go('/owner');
-                        } else {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Panel ini khusus akun Owner.'),
-                            ),
-                          );
-                        }
-                      },
-                    ),
-                  ],
-                ),
-
-                const SizedBox(height: 22),
-
-                // 4. Carousel + 2 Liquid Glass Bento Cards
-                homeAsync.when(
-                  loading: () => const FrostedGlassBox(
-                    height: 139,
-                    borderRadius: 20,
-                    child: Center(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: Colors.black,
-                          ),
-                          SizedBox(height: 10),
-                          Text(
-                            'Memuat ringkasan akun...',
-                            style: TextStyle(color: Colors.black),
-                          ),
-                        ],
-                      ),
-                    ),
+                    ],
                   ),
-                  error: (err, _) => FrostedGlassBox(
-                    borderRadius: 20,
-                    padding: const EdgeInsets.all(20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+
+                  const SizedBox(height: 26),
+
+                  // 3. Search Bar (node 832:2433: height 46, #EFEFEFCC, radius 100)
+                  Container(
+                    height: 46,
+                    padding: const EdgeInsets.only(left: 16, right: 6),
+                    decoration: BoxDecoration(
+                      color: const Color(0xCCEFEFEF),
+                      borderRadius: BorderRadius.circular(100),
+                    ),
+                    child: Row(
                       children: [
-                        Text(
-                          'Gagal memuat beranda',
-                          style: AppTypography.headlineSm.copyWith(
-                            color: Colors.black,
-                          ),
+                        SvgPicture.asset(
+                          'assets/home_v2/search_icon.svg',
+                          width: 24,
+                          height: 24,
                         ),
-                        const SizedBox(height: 6),
-                        Text(
-                          extractApiError(err),
-                          style: AppTypography.bodySm.copyWith(
-                            color: const Color(0xFF24292D),
-                          ),
-                        ),
-                        const SizedBox(height: 14),
-                        SizedBox(
-                          height: 44,
-                          child: ElevatedButton(
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.black,
-                              foregroundColor: AppColors.textWhite,
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: TextField(
+                            controller: _searchCtrl,
+                            textInputAction: TextInputAction.search,
+                            onSubmitted: (_) => context.go('/senders'),
+                            style: AppTypography.bodyMd.copyWith(
+                              color: Colors.black,
                             ),
-                            onPressed: () =>
-                                ref.invalidate(homeDashboardProvider),
-                            child: const Text('Coba Lagi'),
+                            decoration: InputDecoration(
+                              hintText: 'Cari sender atau paket...',
+                              hintStyle: AppTypography.bodyMd.copyWith(
+                                color: const Color(0xFF6B7B85),
+                              ),
+                              filled: false,
+                              isCollapsed: true,
+                              contentPadding: EdgeInsets.zero,
+                              border: InputBorder.none,
+                              enabledBorder: InputBorder.none,
+                              focusedBorder: InputBorder.none,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Semantics(
+                          button: true,
+                          label: 'Riwayat Pengiriman',
+                          child: InkWell(
+                            onTap: () => context.go('/history'),
+                            borderRadius: BorderRadius.circular(999),
+                            child: Container(
+                              width: 34,
+                              height: 34,
+                              decoration: const BoxDecoration(
+                                color: Colors.white,
+                                shape: BoxShape.circle,
+                              ),
+                              child: Center(
+                                child: SvgPicture.asset(
+                                  'assets/home_v2/search_list_todo.svg',
+                                  width: 15.6,
+                                  height: 11.4,
+                                ),
+                              ),
+                            ),
                           ),
                         ),
                       ],
                     ),
                   ),
-                  data: (data) => Column(
+
+                  const SizedBox(height: 22),
+
+                  // 4. Shortcut Pills Row (node 832:2432: Owner | Pribadi | Global)
+                  Row(
                     children: [
-                      // Carousel Card (height 139, radius 20, exact carousel_card_1.png, NO corner badge)
-                      Container(
-                        height: 139,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(20),
-                          boxShadow: const [
-                            BoxShadow(
-                              color: Color(0x40000000),
-                              blurRadius: 56,
-                              offset: Offset(0, 24),
+                      Expanded(
+                        child: _ShortcutChip(
+                          label: 'Owner',
+                          svgAsset: 'assets/home_v2/chip_add_outline.svg',
+                          iconW: 20,
+                          iconH: 20,
+                          active: _selectedChip == 'owner',
+                          onTap: () => setState(() => _selectedChip = 'owner'),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: _ShortcutChip(
+                          label: 'Pribadi',
+                          svgAsset: 'assets/home_v2/chip_save_minus.svg',
+                          iconW: 14.06,
+                          iconH: 14.06,
+                          active: _selectedChip == 'pribadi',
+                          onTap: () =>
+                              setState(() => _selectedChip = 'pribadi'),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: _ShortcutChip(
+                          label: 'Global',
+                          svgAsset: 'assets/home_v2/chip_monitor.svg',
+                          iconW: 20,
+                          iconH: 20,
+                          active: _selectedChip == 'global',
+                          onTap: () => setState(() => _selectedChip = 'global'),
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 24),
+
+                  // 5. Featured Card + 2x2 Scrollable Glass Summary Cards
+                  homeAsync.when(
+                    loading: () => const FrostedGlassBox(
+                      height: 220,
+                      borderRadius: 28,
+                      child: Center(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.black,
+                            ),
+                            SizedBox(height: 10),
+                            Text(
+                              'Memuat ringkasan akun...',
+                              style: TextStyle(color: Colors.black),
                             ),
                           ],
                         ),
-                        child: PageView.builder(
-                          controller: _carouselCtrl,
-                          itemCount: 3,
-                          onPageChanged: (i) => setState(() => _slideIndex = i),
-                          itemBuilder: (context, index) {
-                            return Container(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(20),
-                                border: Border.all(
-                                  color: Colors.white,
-                                  width: 1,
-                                ),
-                              ),
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(19),
-                                child: Image.asset(
-                                  'assets/images/carousel_card_1.png',
-                                  fit: BoxFit.cover,
-                                  alignment: index == 0
-                                      ? Alignment.center
-                                      : index == 1
-                                          ? Alignment.topCenter
-                                          : Alignment.bottomCenter,
-                                ),
-                              ),
-                            );
-                          },
-                        ),
                       ),
-                      const SizedBox(height: 12),
-                      // Exact Slide pagination (node 785:3017: 16x6 #F5F6F8 + 6x6 #8E929B66)
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: List.generate(3, (i) {
-                          final active = i == _slideIndex;
-                          return AnimatedContainer(
-                            duration: const Duration(milliseconds: 180),
-                            margin: const EdgeInsets.symmetric(horizontal: 3),
-                            width: active ? 16 : 6,
-                            height: 6,
-                            decoration: BoxDecoration(
-                              color: active
-                                  ? const Color(0xFFF5F6F8)
-                                  : const Color(0x668E929B),
-                              borderRadius: BorderRadius.circular(999),
-                            ),
-                          );
-                        }),
-                      ),
-
-                      const SizedBox(height: 22),
-
-                      // 5. 2-Column Liquid Glass Bento Cards (node 782:2267: height 139, radius 20, gap 12)
-                      Row(
+                    ),
+                    error: (err, _) => FrostedGlassBox(
+                      borderRadius: 24,
+                      padding: const EdgeInsets.all(20),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Expanded(
-                            child: _GlassStatCard(
-                              svgAsset: 'assets/icons/figma/card_kirim_ring.svg',
-                              iconWidth: 25,
-                              iconHeight: 25,
-                              value: '${data.sendersActive} Aktif',
-                              label: 'Sender Terhubung',
-                              onTap: () => context.go('/senders'),
+                          Text(
+                            'Gagal memuat beranda',
+                            style: AppTypography.headlineSm.copyWith(
+                              color: Colors.black,
                             ),
                           ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: _GlassStatCard(
-                              svgAsset:
-                                  'assets/icons/figma/card_calendar_code.svg',
-                              iconWidth: 17.12,
-                              iconHeight: 17.39,
-                              value: data.user.remainingLabel,
-                              label: 'Sisa Masa Aktif',
-                              onTap: () => context.go('/account'),
+                          const SizedBox(height: 6),
+                          Text(
+                            extractApiError(err),
+                            style: AppTypography.bodySm.copyWith(
+                              color: const Color(0xFF24292D),
+                            ),
+                          ),
+                          const SizedBox(height: 14),
+                          SizedBox(
+                            height: 44,
+                            child: ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.black,
+                                foregroundColor: Colors.white,
+                              ),
+                              onPressed: () =>
+                                  ref.invalidate(homeDashboardProvider),
+                              child: const Text('Coba Lagi'),
                             ),
                           ),
                         ],
                       ),
-                    ],
+                    ),
+                    data: (data) => Column(
+                      children: [
+                        HomeFeaturedCard(
+                          selectedCategory: _selectedChip,
+                          sendersActive: data.sendersActive,
+                          sendersTotal: data.sendersTotal,
+                          remainingLabel: data.user.remainingLabel,
+                          onUseSender: () => context.go('/composer'),
+                          onExplore: () {
+                            if (_selectedChip == 'owner' && isOwner) {
+                              context.go('/owner');
+                            } else if (_selectedChip == 'pribadi') {
+                              showAddSenderPairingSheet(
+                                context,
+                                isOwner: isOwner,
+                              );
+                            } else {
+                              context.go('/senders');
+                            }
+                          },
+                        ),
+
+                        const SizedBox(height: 20),
+
+                        // Row 1 Bento Cards (Harian | Mingguan, node 803:1284)
+                        Row(
+                          children: [
+                            Expanded(
+                              child: _GlassPlanCard(
+                                svgAsset: 'assets/home_v2/card_kirim_ring.svg',
+                                iconW: 25,
+                                iconH: 25,
+                                title: 'Harian',
+                                subtitle:
+                                    '${data.sendersActive} Sender Terhubung',
+                                onTap: () => context.go('/senders'),
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: _GlassPlanCard(
+                                svgAsset:
+                                    'assets/home_v2/card_calendar_code.svg',
+                                iconW: 17.12,
+                                iconH: 17.39,
+                                title: 'Mingguan',
+                                subtitle:
+                                    'Sisa: ${data.user.remainingLabel}',
+                                onTap: () => context.go('/account'),
+                              ),
+                            ),
+                          ],
+                        ),
+
+                        const SizedBox(height: 16),
+
+                        // Row 2 Bento Cards (Bulanan | Tahunan, node 803:1310)
+                        Row(
+                          children: [
+                            Expanded(
+                              child: _GlassPlanCard(
+                                svgAsset:
+                                    'assets/home_v2/card_square_cursor.svg',
+                                iconW: 22.15,
+                                iconH: 22.35,
+                                title: 'Bulanan',
+                                subtitle:
+                                    '${data.totalMessagesInRange} Pesan (${data.range})',
+                                onTap: () => context.go('/history'),
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: _GlassPlanCard(
+                                svgAsset: 'assets/home_v2/card_copy.svg',
+                                iconW: 22.90,
+                                iconH: 22.96,
+                                title: 'Tahunan',
+                                subtitle: isOwner
+                                    ? 'Kelola Owner Panel'
+                                    : 'Status Akun Aktif',
+                                onTap: () => context.go(
+                                  isOwner ? '/owner' : '/account',
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
 
-class _QuickCircleAction extends StatelessWidget {
-  final String svgAsset;
-  final double iconWidth;
-  final double iconHeight;
+class _ShortcutChip extends StatelessWidget {
   final String label;
+  final String svgAsset;
+  final double iconW;
+  final double iconH;
+  final bool active;
   final VoidCallback onTap;
 
-  const _QuickCircleAction({
-    required this.svgAsset,
-    required this.iconWidth,
-    required this.iconHeight,
+  const _ShortcutChip({
     required this.label,
+    required this.svgAsset,
+    required this.iconW,
+    required this.iconH,
+    required this.active,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(18),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 2),
-          child: Column(
-            children: [
-              Container(
-                width: 48,
-                height: 48,
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Color(0x8026282E),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Color(0x40000000),
-                      blurRadius: 4,
-                      offset: Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: Center(
-                  child: SvgPicture.asset(
-                    svgAsset,
-                    width: iconWidth,
-                    height: iconHeight,
-                  ),
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(100),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 160),
+        height: 37,
+        padding: const EdgeInsets.only(left: 4, right: 10),
+        decoration: BoxDecoration(
+          color: active ? const Color(0xCC000000) : const Color(0x61FFFFFF),
+          borderRadius: BorderRadius.circular(100),
+          border: active
+              ? null
+              : Border.all(color: const Color(0x36FFFFFF), width: 1),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 29,
+              height: 29,
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                shape: BoxShape.circle,
+              ),
+              child: Center(
+                child: SvgPicture.asset(
+                  svgAsset,
+                  width: iconW,
+                  height: iconH,
                 ),
               ),
-              const SizedBox(height: 6),
-              Text(
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: AppTypography.bodyXs.copyWith(
-                  fontSize: 11,
-                  height: 14 / 11,
-                  fontWeight: FontWeight.w500,
-                  color: Colors.black,
+                style: AppTypography.labelMd.copyWith(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: -0.4,
+                  color: active ? Colors.white : Colors.black,
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
   }
 }
 
-class _GlassStatCard extends StatelessWidget {
+class _GlassPlanCard extends StatelessWidget {
   final String svgAsset;
-  final double iconWidth;
-  final double iconHeight;
-  final String value;
-  final String label;
+  final double iconW;
+  final double iconH;
+  final String title;
+  final String subtitle;
   final VoidCallback onTap;
 
-  const _GlassStatCard({
+  const _GlassPlanCard({
     required this.svgAsset,
-    required this.iconWidth,
-    required this.iconHeight,
-    required this.value,
-    required this.label,
+    required this.iconW,
+    required this.iconH,
+    required this.title,
+    required this.subtitle,
     required this.onTap,
   });
 
@@ -569,6 +597,7 @@ class _GlassStatCard extends StatelessWidget {
       child: FrostedGlassBox(
         height: 139,
         borderRadius: 20,
+        showBorder: false,
         padding: const EdgeInsets.all(15),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -584,8 +613,8 @@ class _GlassStatCard extends StatelessWidget {
               child: Center(
                 child: SvgPicture.asset(
                   svgAsset,
-                  width: iconWidth,
-                  height: iconHeight,
+                  width: iconW,
+                  height: iconH,
                 ),
               ),
             ),
@@ -593,7 +622,7 @@ class _GlassStatCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  value,
+                  title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.titleLg.copyWith(
@@ -602,12 +631,11 @@ class _GlassStatCard extends StatelessWidget {
                     letterSpacing: -0.3,
                     fontWeight: FontWeight.w600,
                     color: Colors.black,
-                    fontFeatures: AppTypography.tabularNums,
                   ),
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  label,
+                  subtitle,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.bodySm.copyWith(
