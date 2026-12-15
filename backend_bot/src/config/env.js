@@ -20,7 +20,7 @@ for (const key of REQUIRED) {
 }
 
 export const env = {
-  port: Number(process.env.PORT || 3000),
+  port: Number(process.env.SERVER_PORT || process.env.PORT || 3000),
   nodeEnv: process.env.NODE_ENV || 'development',
   supabaseUrl: process.env.SUPABASE_URL,
   supabaseAnonKey: process.env.SUPABASE_ANON_KEY || '',
